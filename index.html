@@ -204,12 +204,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
         </ul>
       </div>
       <form class="tf" id="testerForm" novalidate>
-        <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
-        <label>Gmail address <span>(the one on your phone's Play Store)</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@gmail.com"></label>
-        <label>Phone <span>(optional)</span><input name="phone_model" maxlength="80" placeholder="e.g. Galaxy S23, Pixel 8"></label>
+        <label>Name <span>(optional)</span><input name="name" autocomplete="name" maxlength="80"></label>
+        <label>Play Store email <span>(the Gmail your phone's Play Store uses)</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@gmail.com"></label>
         <label>How did you hear about us? <span>(optional)</span>
-          <select name="heard_from"><option value="">Choose one</option><option>Facebook</option><option>A friend</option><option>Other</option></select></label>
-        <label>Anything else? <span>(optional)</span><textarea name="message" maxlength="1000"></textarea></label>
+          <select name="heard_from"><option value="">Choose one</option><option>Facebook</option><option>Google</option><option>Friend</option></select></label>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn go" type="submit" id="tfBtn">Request an invite</button>
         <div class="msg" id="tfMsg" role="status"></div>
@@ -247,8 +245,9 @@ document.querySelectorAll(".play-link").forEach(a => {
 document.querySelectorAll(".play-label").forEach(s => s.textContent = LIVE_ON_PLAY ? "Get it on Google Play" : "Coming soon to Google Play");
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-// ===== Tester requests are emailed to this address (via formsubmit.co) =====
-const TESTER_EMAIL = "voltrunnermaze@gmail.com";
+// ===== Tester requests go to this Google Form =====
+const GFORM = "https://docs.google.com/forms/d/e/1FAIpQLSfaZgbQ0ZpCcY-XYssTJOZPf2JXPCzg-5iV41vb65cX3y1TuA/formResponse";
+const GF_FIELDS = { name: "entry.2058880487", email: "entry.195247862", heard_from: "entry.337974816" };
 
 const tf = document.getElementById("testerForm"), tfMsg = document.getElementById("tfMsg"), tfBtn = document.getElementById("tfBtn");
 const say = (cls, text) => { tfMsg.className = "msg " + cls; tfMsg.textContent = text; };
@@ -256,18 +255,15 @@ tf.addEventListener("submit", async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(tf));
   if (d._honey) return;
-  if (!d.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return say("err", "Please enter your name and a valid email address.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return say("err", "Please enter the email address your Play Store uses.");
+  const body = new URLSearchParams();
+  for (const [k, id] of Object.entries(GF_FIELDS)) if ((d[k] || "").trim()) body.append(id, d[k].trim());
   tfBtn.disabled = true; tfBtn.textContent = "Sending...";
   try {
-    const r = await fetch("https://formsubmit.co/ajax/" + TESTER_EMAIL, {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...d, _subject: "Volt Runner tester request: " + d.name.trim(), _template: "table", _captcha: "false" })
-    });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "Request failed");
+    await fetch(GFORM, { method: "POST", mode: "no-cors", body });
     tf.reset(); say("ok", "Thanks! You're on the list. Watch your inbox for an invite link to join the test on Google Play.");
   } catch (err) {
-    say("err", "Sorry, that didn't send. Please try again in a minute, or message us on Facebook.");
+    say("err", "Sorry, that didn't send. Check your connection and try again, or message us on Facebook.");
   } finally { tfBtn.disabled = false; tfBtn.textContent = "Request an invite"; }
 });
 
