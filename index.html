@@ -97,6 +97,9 @@ form.tf{display:grid;gap:14px}
 .tf .hp{position:absolute;left:-9999px}
 .tf button{border:0;cursor:pointer;justify-self:start}
 .tf button:disabled{opacity:.6;cursor:wait}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;counter-reset:s}
+.steps li{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:6px}
+.steps li::before{display:none}.steps li b{font-size:17px}.steps li span{font-size:14px;color:var(--dim)}.steps li .btn{justify-self:start;margin-top:4px;padding:11px 18px;font-size:15px}
 .msg{border-radius:12px;padding:14px 16px;font-size:15px;display:none}
 .msg.ok{display:block;background:rgba(61,220,132,.12);border:1px solid var(--good);color:#bff5d6}
 .msg.err{display:block;background:rgba(255,90,90,.1);border:1px solid #ff6b6b;color:#ffd0d0}
@@ -130,7 +133,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
 
   <header class="hero">
     <div>
-      <span class="tag">New in 2.4 · In-game leaderboards</span>
+      <span class="tag">New in 2.5 · Pause, new menus &amp; achievements</span>
       <h1>Power up.<br>Beat the clock.</h1>
       <p class="lead">Help a plucky little robot grab every power cell, unlock the socket and dash for the exit before time runs out. 600 hand-checked mazes that get bigger, trickier and faster.</p>
       <div class="cta">
@@ -200,21 +203,22 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
     <div class="join reveal">
       <div>
         <h2>Join the beta</h2>
-        <p class="sub" style="margin-bottom:0">Volt Runner is in closed testing on Google Play. Want to play before everyone else? Send a request and we'll add you to the tester list.</p>
-        <ul>
-          <li>You'll need an Android phone.</li>
-          <li>Use the Gmail address you're signed into the Play Store with, or the invite won't work.</li>
-          <li>We'll email you a link to opt in and install. It's free.</li>
-          <li>Please keep the game installed for at least 14 days and play now and then.</li>
-        </ul>
+        <p class="sub" style="margin-bottom:0">Volt Runner is in closed testing on Google Play. Join in three quick steps, no waiting. It's free, you just need an Android phone.</p>
+        <ol class="steps">
+          <li><b>Join the tester group</b><span>One tap, using the Google account your phone's Play Store uses.</span><a class="btn go" href="https://groups.google.com/g/voltrunner-testers" target="_blank" rel="noopener">1 · Join the group</a></li>
+          <li><b>Opt in on Google Play</b><span>Tap "Become a tester". If it doesn't recognize you yet, wait a few minutes and try again.</span><a class="btn go" href="https://play.google.com/apps/testing/com.voltrunner.game" target="_blank" rel="noopener">2 · Become a tester</a></li>
+          <li><b>Install Volt Runner</b><span>Download it from the Play Store and start running.</span><a class="btn go" href="https://play.google.com/store/apps/details?id=com.voltrunner.game" target="_blank" rel="noopener">3 · Get the game</a></li>
+        </ol>
+        <p style="font-size:14px;color:var(--dim);margin-top:14px">Use the same Google account for all three steps, keep the game installed and stay enrolled for at least 14 days. Feedback is always welcome!</p>
       </div>
       <form class="tf" id="testerForm" novalidate>
+        <p style="font-weight:700;margin:0">Stuck? Ask us to add you</p>
         <label>Name <span>(optional)</span><input name="name" autocomplete="name" maxlength="80"></label>
         <label>Play Store email <span>(the Gmail your phone's Play Store uses)</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@gmail.com"></label>
         <label>How did you hear about us? <span>(optional)</span>
           <select name="heard_from"><option value="">Choose one</option><option>Facebook</option><option>Google</option><option>Friend</option></select></label>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn go" type="submit" id="tfBtn">Request an invite</button>
+        <button class="btn" type="submit" id="tfBtn">Send a request</button>
         <div class="msg" id="tfMsg" role="status"></div>
       </form>
     </div>
